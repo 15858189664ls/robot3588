@@ -1,0 +1,16 @@
+log/
+.maps/
+script/
+__pycache__/
+component/__pycache__/
+/App
+/PlnsCru
+/plns_cru
+/build/
+/dist/
+/web_plns/
+/web_net/
+/release/
+
+.vscode/*
+!.vscode/extensions.json

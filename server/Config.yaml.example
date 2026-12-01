@@ -1,0 +1,83 @@
+###################################################################
+#  _____   _   _____       ___   _____   _____   _____
+# |  _  \ | | /  ___|     /   | /  ___/ /  ___/ /  _  \
+# | |_| | | | | |        / /| | | |___  | |___  | | | |
+# |  ___/ | | | |       / / | | \___  \ \___  \ | | | |
+# | |     | | | |___   / /  | |  ___| |  ___| | | |_| |
+# |_|     |_| \_____| /_/   |_| /_____/ /_____/ \_____/
+#
+# Copyright (c) 2025 Picasso Robot Technology Co., Ltd.
+# All rights reserved.
+# @author shun
+# @brief  配置文件
+###################################################################
+
+ADMIN_USER_ID : 1000
+ADMIN_NAME : "admin"
+ADMIN_PASSWARD : "CHANGE_ME"
+CONFIG_PASSWARD : "CHANGE_ME"  # 参数保存确认密码
+
+ROBOT_PORT : 9002
+ROBOT_USER : "admin"
+ROBOT_PASSWORD : "CHANGE_ME"
+
+DATABASE_AUTO_INIT: 1 # 启动时自动创建库/表并补齐字段: 0 关闭, 1 开启
+
+ZLM_ENABLE: 1 # ZLMediaKit 视频: 0 关闭, 1 开启
+ZLM_BASE_URL: "http://127.0.0.1:8080" # 访问 ZLM HTTP API（Win/Ubuntu 均为 config.ini [http] port=8080）
+ZLM_BASE_URL_WIN: "http://127.0.0.1:8080" # 与 ZLM_BASE_URL 相同；留空则回退 ZLM_BASE_URL
+ZLM_BROWSER_BASE_URL: "same" # nginx 反代时用 same（浏览器走 :9080/index/api）；直连 ZLM 可填 http://192.168.1.91:8080
+ZLM_SECRET: "CHANGE_ME" # ZLM API secret（与 config.ini 一致）
+ZLM_CAM_IP: "" # 摄像头 IP 兜底（正常由 PlnsCru 从数据库 ROBOT.CAM_IP 传入）
+ZLM_APP: "live" # 流 app
+ZLM_MODE: "ffmpeg" # ffmpeg=HEVC 转 H264; proxy=H264 直连
+ZLM_START_MEDIASERVER: 1 # 1=App 启动 MediaServer; 0=假定 ZLM 已运行
+ZLM_MEDIASERVER_PATH_WIN: "C:\\Soft\\ZLMediaKit\\MediaServer.exe" # Windows MediaServer.exe，如 C:\ZLMediaKit\MediaServer.exe
+ZLM_MEDIASERVER_PATH_LINUX: "/home/user/web/zlmediakitArm/MediaServer" # Ubuntu20.04 MediaServer，如 /usr/local/ZLMediaKit/release/linux/Release/MediaServer
+# MediaServer 同目录 config.ini：Linux 勿用 554/80 等特权端口（需 root）
+#   [http] port=8080  [rtsp] port=8554（Win/Ubuntu 统一，见 deploy/zlmediakit/config.ini）
+ZLM_MEDIASERVER_CONFIG: "" # config.ini 绝对路径；空=见 ZLM_PREFER_DEPLOY_CONFIG
+ZLM_PREFER_DEPLOY_CONFIG: 1 # 1=优先 deploy/zlmediakit/config.ini（8080/8554）；0=MediaServer 同目录 config.ini
+ZLM_SYNC_CONFIG_TO_MEDIASERVER: 1 # 1=启动前同步模板到 MediaServer 目录并修正 [ffmpeg] bin 绝对路径
+ZLM_MEDIASERVER_LOG_ENABLE: 0 # 0=不记录 MediaServer stdout/stderr；1=写入 ZLM_MEDIASERVER_LOG_FILE
+ZLM_MEDIASERVER_LOG_FILE: "" # 日志文件；空=log/MediaServer.log；none/off 亦表示关闭
+ZLM_WAIT_TIMEOUT_SEC: 30
+ZLM_API_TIMEOUT_SEC: 30 # 调 ZLM HTTP API 超时（秒）；addFFmpegSource 会自动加长
+ZLM_FFMPEG_SOURCE_TIMEOUT_MS: 30000 # addFFmpegSource 等待 FFmpeg 拉流成功（毫秒）
+ZLM_STREAM_ONLINE_TIMEOUT_SEC: 20
+
+# 站点/充电导航：遇障暂停超过此秒数后自动一键返航（navBackHome）继续前往目标站点；0=关闭
+NAV_OBSTACLE_BACKHOME_SEC: 20
+
+# 声纹（声学）相机：声纹检测任务项（VOICE）
+ACOUSTIC_ENABLE: 1 # 0=关闭声纹检测（任务项类型仍可见但执行报错）, 1=开启
+ACOUSTIC_BASE_URL: "http://192.168.1.204" # 声学相机 HTTP 接口基址（设备 IP 192.168.1.204）；注意设备接口无 /acoustic 前缀
+ACOUSTIC_TOKEN: "CHANGE_ME" # 声学相机接口 token（与 Authorization 同时下发）
+ACOUSTIC_TIMEOUT_SEC: 8 # 普通接口超时（秒）
+ACOUSTIC_DETECT_TIMEOUT_SEC: 60 # 等待一次检测结束上限（秒）
+ACOUSTIC_EVIDENCE_TIMEOUT_SEC: 30 # 等待检测日志/证据文件生成上限（秒）
+
+# 地图同步（异地部署时按需开启）
+# 1=启动/更新地图/建图结束时拉取 map.json/map.pgm/map.yaml 到 PATH_PLNS_MAPS
+#    （按远端文件大小+修改时间比对，一致则跳过）
+# 0=不同步，直接读取本机 PATH_PLNS_MAPS（机器人本机部署或已手工拷贝地图时用）
+# 未配置时默认：Windows=1，Linux=0
+PLNS_MAPS_DOWNLOAD: 1
+# 同步方式：file=经 PLNS FILE 通道；sftp=经 SSH/SFTP 从机器人拉地图
+PLNS_MAPS_SYNC_MODE: "sftp"
+# SFTP（PLNS_MAPS_SYNC_MODE=sftp 时生效）；HOST 空则用机器人 IP
+# PLNS_MAPS_SFTP_HOST: ""
+PLNS_MAPS_SFTP_PORT: 22
+PLNS_MAPS_SFTP_USER: "nvidia"
+PLNS_MAPS_SFTP_PASSWORD: "CHANGE_ME"
+# 远端地图目录；未配则用 Config.py 默认导航包 maps 路径
+# PLNS_MAPS_SFTP_REMOTE_PATH: "/home/nvidia/catkin_ws/src/AlphaX_ros/alphax_navigation/maps/"
+# 地图本地目录（读取与下载目标）。异地部署且开启同步时请改为本机可写路径，例如：
+# PATH_PLNS_MAPS: "/home/nvidia/web/.maps/"
+PATH_PLNS_MAPS: ".maps/"
+
+# Runtime logs: syslog (Linux) / console (Windows); syslog ident plns_cru
+PLNS_SYSLOG_IDENT: "plns_cru"
+
+# systemd 服务名（使用 plns_cru.service 时填写，Web 重启走 systemctl restart）
+WEB_SERVICE_NAME: "plns_cru.service"

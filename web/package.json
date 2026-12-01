@@ -1,0 +1,37 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format:braces": "node scripts/format-braces.cjs"
+  },
+  "dependencies": {
+    "@icon-park/vue-next": "^1.4.2",
+    "axios": "^1.6.2",
+    "dayjs": "^1.11.13",
+    "element-plus": "^2.4.4",
+    "element-tree-line": "^0.2.1",
+    "kurento-client": "^6.16.0",
+    "kurento-utils": "^6.16.0",
+    "mapbox-gl": "^3.6.0",
+    "moment": "^2.29.4",
+    "particles.js": "^2.0.0",
+    "pinia": "^2.1.7",
+    "pinia-plugin-persistedstate": "^3.2.1",
+    "qrcode.vue": "^3.4.1",
+    "ssh2": "^1.15.0",
+    "vue": "^3.3.11",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.5.2",
+    "less": "^4.2.0",
+    "qrcode": "^1.5.3",
+    "sass": "^1.69.5",
+    "vite": "^5.0.8"
+  }
+}

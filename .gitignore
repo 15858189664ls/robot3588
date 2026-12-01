@@ -1,0 +1,30 @@
+# ===== 凭据 / 敏感信息（设备 IP、账号、密码）=====
+web开发信息.txt
+
+# ===== 运行时配置（含真实密钥，提交前用同名 *.example 模板替换）=====
+server/Config.yaml
+server/deploy/zlmediakit/config.ini
+web/.env.development
+
+# ===== 日志 =====
+*.log
+
+# ===== 前端构建产物 / 依赖 =====
+web/web_panda/
+node_modules/
+dist/
+out/
+*.zip
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

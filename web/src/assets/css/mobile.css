@@ -1,0 +1,1621 @@
+/*******************************************************************
+ * @brief  手机端响应式（iPhone SE 320px 起，横竖屏）
+ *******************************************************************/
+
+:root
+{
+    --app-header-height: 70px;
+    --app-bottom-nav-height: 0px;
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-left: env(safe-area-inset-left, 0px);
+    --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+.has-bottom-nav .page_height
+{
+    height: calc(
+        100vh
+        - var(--app-header-height)
+        - var(--app-bottom-nav-height)
+        - var(--safe-area-top)
+    );
+    height: calc(
+        100dvh
+        - var(--app-header-height)
+        - var(--app-bottom-nav-height)
+        - var(--safe-area-top)
+    );
+}
+
+.has-bottom-nav .main_page.is-phone
+{
+    height: 100%;
+    min-height: 0;
+}
+
+.has-bottom-nav .system-page.is-phone,
+.has-bottom-nav .parameter_page.is-phone
+{
+    height: 100%;
+    min-height: 0;
+}
+
+.has-bottom-nav .page_height .el-scrollbar__wrap:has(.main_page.is-phone),
+.has-bottom-nav .page_height .el-scrollbar__view:has(.main_page.is-phone),
+.has-bottom-nav .page_height .el-scrollbar__wrap:has(.system-page.is-phone),
+.has-bottom-nav .page_height .el-scrollbar__view:has(.system-page.is-phone),
+.has-bottom-nav .page_height .el-scrollbar__wrap:has(.parameter_page.is-phone),
+.has-bottom-nav .page_height .el-scrollbar__view:has(.parameter_page.is-phone)
+{
+    overflow: hidden !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+/* ---------- 手机布局：宽 <1280px 或 高 <800px ---------- */
+@media (max-width: 1279px), (max-height: 799px)
+{
+    html,
+    body
+    {
+        touch-action: manipulation;
+    }
+
+    :root
+    {
+        --app-header-height: 40px;
+        --app-bottom-nav-height: 40px;
+        --main-mobile-action-bar-height: 54px;
+        --main-mobile-side-rail-width: 52px;
+        --panel-side-width: min(calc(100vw - 16px), 360px);
+        --panel-side-inset: 8px;
+        --panel-side-padding: 8px;
+        --panel-side-gap: 6px;
+        --panel-side-radius: 8px;
+        --map-ctrl-btn-width: 36px;
+        --map-ctrl-btn-icon-size: 14px;
+        --map-ctrl-btn-inner-gap: 4px;
+        --map-ctrl-btn-label-size: 7px;
+        --mobile-corner-menu-btn-width: 40px;
+        --mobile-corner-toggle-size: 34px;
+        --mobile-corner-menu-frame-pad-y: 5px;
+        --mobile-corner-menu-popup-pad-x: 8px;
+        --mobile-corner-menu-frame-pad-right: 12px;
+        --mobile-corner-menu-frame-pad-left: 8px;
+        --mobile-corner-menu-popup-min-width: calc(
+            var(--mobile-corner-menu-popup-pad-x) * 2
+            + var(--mobile-corner-menu-btn-width)
+        );
+        --mobile-corner-menu-width: calc(
+            var(--mobile-corner-menu-frame-pad-left)
+            + var(--mobile-corner-toggle-size)
+            + var(--mobile-corner-menu-frame-pad-right)
+        );
+        --auto-config-btn-width: 58px;
+        --auto-config-btn-font-size: 10px;
+        --mobile-side-rail-width: 44px;
+    }
+
+    html,
+    body
+    {
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .page_height
+    {
+        height: calc(100vh - var(--app-header-height) - var(--safe-area-top));
+        height: calc(100dvh - var(--app-header-height) - var(--safe-area-top));
+    }
+
+    .padding_10
+    {
+        padding: 8px !important;
+    }
+
+    .el-header.app_header
+    {
+        --el-header-height: var(--app-header-height) !important;
+        padding-top: var(--safe-area-top);
+        display: flex;
+        align-items: center;
+    }
+
+    .el-header.app_header .app_header_inner
+    {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .connection_banner
+    {
+        font-size: 12px;
+        padding: 6px 10px;
+        top: calc(var(--app-header-height) + var(--safe-area-top));
+    }
+
+    .parameter_page
+    {
+        --plns-field-width: min(92px, 28vw);
+    }
+
+    .parameter_page.padding_10
+    {
+        padding: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .system-page.padding_10:not(.is-phone)
+    {
+        padding: 0 !important;
+        padding-bottom: calc(var(--app-bottom-nav-height, 40px) + var(--safe-area-bottom, 0px)) !important;
+    }
+
+    .parameter_page .parameter_row,
+    .system-page .row-top-three,
+    .system-page .row-log-row
+    {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        row-gap: 8px;
+    }
+
+    .parameter_page .parameter_row > .el-col,
+    .system-page .row-top-three > .el-col,
+    .system-page .row-log-row > .el-col
+    {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .system-page:not(.is-phone)
+    {
+        gap: 8px;
+    }
+
+    .parameter_page .param-panel-head
+    {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    .parameter_page .param-panel-actions
+    {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .parameter_page .param_panel_btn,
+    .parameter_page .param_panel_btn_wide
+    {
+        min-height: 36px;
+        font-size: 12px;
+    }
+
+    .system-page .section-title-row
+    {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .system-page .sys_panel_btn
+    {
+        min-height: 36px;
+    }
+
+    .system-page .info-table--sys-kv .info-table-label
+    {
+        width: 72px;
+    }
+
+    .app_bottom_nav_label
+    {
+        font-size: 12px;
+    }
+
+    /* 管理页：与桌面一致，外层不滚动，由表格/面板内部滚动 */
+    .page_height:not(:has(.main_page)) > .el-scrollbar__wrap
+    {
+        overflow: hidden !important;
+    }
+
+    .page_height:not(:has(.main_page)) > .el-scrollbar__wrap > .el-scrollbar__view
+    {
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .page_height .el-scrollbar__wrap:has(.system-page:not(.is-phone)),
+    .page_height .el-scrollbar__wrap:has(.parameter_page:not(.is-phone))
+    {
+        overflow: hidden !important;
+    }
+
+    .page_height .el-scrollbar__view:has(.system-page:not(.is-phone)),
+    .page_height .el-scrollbar__view:has(.parameter_page:not(.is-phone))
+    {
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .login-panel
+    {
+        width: min(calc(100vw - 32px), 320px) !important;
+    }
+
+    .login-panel-row
+    {
+        gap: 10px;
+    }
+
+    .login-panel-label
+    {
+        flex: 0 0 48px;
+        font-size: 14px;
+    }
+
+    .app_header_inner
+    {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        height: 100%;
+        min-height: var(--app-header-height, 56px);
+    }
+
+    .app_header_left
+    {
+        grid-column: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+        height: 100%;
+        box-sizing: border-box;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .app_header_left_inner
+    {
+        align-items: center;
+        height: 100%;
+        min-height: 0;
+    }
+
+    .app_header_right_col
+    {
+        grid-column: 2;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        min-height: 0;
+        padding-right: max(4px, var(--safe-area-right));
+    }
+
+    .app_header_logo,
+    .app_header .height_60
+    {
+        width: auto !important;
+        min-width: 0;
+        height: auto !important;
+        max-height: 100%;
+    }
+
+    .app_header_logo_img,
+    .app_header_logo img
+    {
+        display: block;
+        height: auto;
+        max-height: 22px;
+        width: auto;
+    }
+
+    .app_header_title
+    {
+        font-size: 12px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: min(38vw, 120px);
+    }
+
+    .app_header_title_wrap .margin_left_20
+    {
+        margin-left: 6px !important;
+    }
+
+    .app_header_web_version
+    {
+        display: block;
+        font-size: 10px;
+        line-height: 1;
+        white-space: nowrap;
+        font-family: Consolas, 'Courier New', monospace;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .app_quit_btn
+    {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .app_header_info
+    {
+        flex-direction: row;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .app_header_version_row
+    {
+        margin-top: 0;
+        margin-left: 2px;
+        gap: 4px;
+    }
+
+    .current_time
+    {
+        font-size: 10px;
+        line-height: 1;
+        margin: 0;
+        padding-right: 2px;
+        font-family: Consolas, 'Courier New', monospace;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    html.el-popup-parent--hidden,
+    body.el-popup-parent--hidden
+    {
+        overflow: hidden !important;
+        padding-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    html.el-popup-parent--hidden #app,
+    html.el-popup-parent--hidden .common-layout,
+    html.el-popup-parent--hidden .page_height,
+    html.el-popup-parent--hidden .page_height .el-scrollbar__wrap,
+    html.el-popup-parent--hidden .page_height .el-scrollbar__view
+    {
+        overflow: hidden !important;
+    }
+
+    .el-dialog
+    {
+        --el-dialog-width: min(calc(100dvw - 24px), 420px) !important;
+        margin: 12px auto !important;
+        max-width: calc(100dvw - 24px);
+        box-sizing: border-box;
+    }
+
+    .el-message-box
+    {
+        width: min(calc(100dvw - 32px), 360px) !important;
+        max-width: calc(100dvw - 32px);
+        box-sizing: border-box;
+    }
+
+    /* 站点导航弹窗 append-to-body：手机端紧凑、固定高度、竖直居中 */
+    .el-overlay-dialog:has(> .task_station_dialog_wrap.nav_station_dialog_wrap)
+    {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        min-height: 100%;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap.el-dialog
+    {
+        --auto-config-btn-height: 24px;
+        --nav-station-dialog-height: 112px;
+        display: flex;
+        flex-direction: column;
+        width: min(calc(100vw - 48px), 280px) !important;
+        max-width: min(calc(100vw - 48px), 280px);
+        height: var(--nav-station-dialog-height) !important;
+        min-height: var(--nav-station-dialog-height);
+        max-height: var(--nav-station-dialog-height);
+        margin: auto !important;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap.el-dialog > .el-dialog__header
+    {
+        flex-shrink: 0;
+        padding: 8px 10px !important;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap.el-dialog > .el-dialog__body
+    {
+        flex-shrink: 0;
+        padding: 10px 10px 0 !important;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap.el-dialog > .el-dialog__footer
+    {
+        flex-shrink: 0;
+        margin-top: auto;
+        padding: 6px 10px 8px !important;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_input
+    {
+        width: 64px;
+        min-width: 64px;
+        max-width: 64px;
+        flex: 0 0 64px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_input .el-input
+    {
+        width: 64px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_input .el-input__wrapper
+    {
+        min-height: 24px;
+        height: 24px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_input .el-input__inner
+    {
+        font-size: 12px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_step_btn
+    {
+        width: 24px;
+        flex: 0 0 24px;
+        height: 24px;
+        border-radius: 4px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_step_btn .iconpark-icon
+    {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .nav_station_label
+    {
+        font-size: 11px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .task_station_dialog_footer
+    {
+        gap: 6px;
+    }
+
+    .task_station_dialog_wrap.nav_station_dialog_wrap .task_station_dialog_footer .auto_config_action_btn,
+    .task_station_dialog_wrap.nav_station_dialog_wrap .task_station_dialog_footer .auto_config_save_btn
+    {
+        min-height: 26px;
+        height: 26px;
+        min-width: 48px;
+        font-size: 11px;
+        padding: 0 10px;
+    }
+
+    /* 站点循环配置弹窗 append-to-body */
+    .el-overlay-dialog:has(> .task_station_dialog_wrap.auto_config_edit_dialog)
+    {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        min-height: 100%;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog.el-dialog
+    {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px);
+        height: fit-content !important;
+        margin: auto !important;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog.el-dialog > .el-dialog__header
+    {
+        padding: 10px !important;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog.el-dialog > .el-dialog__footer
+    {
+        padding: 10px !important;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_dialog
+    {
+        --task-station-row-height: 34px;
+        --task-station-visible-rows: 10;
+        gap: 0;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_dialog_readonly_tip,
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_dialog > .task_station_dialog_hint:not(.task_station_table_empty)
+    {
+        margin: 0;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_table_panel:not(.task_station_config_panel)
+    {
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_table_panel:not(.task_station_config_panel) .task_station_table_wrap
+    {
+        border-radius: 6px 6px 0 0;
+        border-bottom: 1px solid var(--color_table_border, var(--color_panel_border));
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_table_row:last-child td
+    {
+        border-bottom: none;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_panel
+    {
+        margin-top: 0;
+        margin-bottom: 0;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 10px;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_side
+    {
+        display: none;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_main_fields
+    {
+        gap: 0;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_row_first,
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_row_second
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_charge_group
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_main_fields .task_station_footer_field,
+    .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_main_fields .task_station_config_charge_threshold
+    {
+        width: 100%;
+        min-height: 28px;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-bottom: 1px solid var(--color_table_border, var(--color_panel_border));
+    }
+
+    [data-theme="dark"] .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_main_fields .task_station_footer_field,
+    [data-theme="dark"] .task_station_dialog_wrap.auto_config_edit_dialog .task_station_config_main_fields .task_station_config_charge_threshold,
+    [data-theme="dark"] .task_station_dialog_wrap.auto_config_edit_dialog .task_station_table_panel:not(.task_station_config_panel) .task_station_table_wrap
+    {
+        border-bottom-color: rgba(120, 158, 220, 0.3);
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .el-dialog__footer .task_station_config_actions
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .task_station_dialog_wrap.auto_config_edit_dialog .el-dialog__footer .task_station_config_actions .auto_config_action_btn,
+    .task_station_dialog_wrap.auto_config_edit_dialog .el-dialog__footer .task_station_config_actions .auto_config_save_btn
+    {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    /* 运行控制页：地图操作收入弹窗，隐藏内置底栏 */
+    .main_page.is-phone .map_control_bar
+    {
+        display: none;
+    }
+
+    /* ---------- 手机端底栏左侧二级菜单（运行控制 / 参数 / 系统） ---------- */
+    .has-bottom-nav .app_bottom_nav
+    {
+        padding-left: max(
+            var(--mobile-corner-menu-width),
+            calc(var(--safe-area-left) + var(--mobile-corner-menu-width))
+        );
+    }
+
+    .has-bottom-nav .app_header_logo
+    {
+        flex: 0 0 var(--mobile-corner-menu-width);
+        width: var(--mobile-corner-menu-width) !important;
+        min-width: var(--mobile-corner-menu-width);
+        max-width: var(--mobile-corner-menu-width);
+        box-sizing: border-box;
+        padding: 0 var(--mobile-corner-menu-frame-pad-right) 0 var(--mobile-corner-menu-frame-pad-left);
+        justify-content: flex-start;
+    }
+
+    .has-bottom-nav .app_header_logo_img,
+    .has-bottom-nav .app_header_logo img
+    {
+        margin-left: 0 !important;
+    }
+
+    .parameter_page.is-phone,
+    .system-page.is-phone,
+    .main_page.is-phone
+    {
+        --map-ctrl-btn-inner-gap: 4px;
+        --map-ctrl-btn-label-size: 7px;
+        --map-ctrl-btn-icon-size: 14px;
+    }
+
+    .parameter_page.is-phone,
+    .system-page.is-phone,
+    .main_page.is-phone
+    {
+        --mobile-float-panel-bg: var(--color_main_side_panel_bg, rgba(28, 51, 99, 0.92));
+        touch-action: pan-y;
+    }
+
+    .panel_mobile_side_rail_wrap
+    {
+        position: fixed;
+        z-index: 28;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu
+    {
+        z-index: 210;
+        top: auto;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: var(--mobile-corner-menu-width);
+        min-height: calc(var(--app-bottom-nav-height) + var(--safe-area-bottom));
+        padding: 3px var(--mobile-corner-menu-frame-pad-right) calc(3px + var(--safe-area-bottom)) var(--mobile-corner-menu-frame-pad-left);
+        box-sizing: border-box;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        transform: none;
+        pointer-events: none;
+    }
+
+    .panel_mobile_corner_popup
+    {
+        position: absolute;
+        left: 0;
+        bottom: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: max-content;
+        min-width: var(--mobile-corner-menu-popup-min-width);
+        max-width: min(72vw, 220px);
+        margin-bottom: 6px;
+        padding: var(--mobile-corner-menu-frame-pad-y) var(--mobile-corner-menu-popup-pad-x);
+        box-sizing: border-box;
+        border: 1px solid var(--color_system_panel_border, #135428);
+        border-radius: 10px;
+        background: var(--mobile-float-panel-bg, rgba(28, 51, 99, 0.92));
+        box-shadow: none;
+        pointer-events: auto;
+    }
+
+    /* 手机端地图操作条 / 顶栏 / 导航条：对齐导航操作（均分宽度、禁止折行） */
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn,
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn
+    {
+        display: inline-flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--map-ctrl-btn-inner-gap, 4px);
+        width: auto;
+        min-width: var(--map-ctrl-btn-width, 44px);
+        max-width: none;
+        height: auto;
+        min-height: 44px;
+        max-height: none;
+        padding: 4px 2px;
+        box-sizing: border-box;
+        border: 1px solid rgba(74, 110, 168, 0.55);
+        border-radius: 6px;
+        background: var(--color_background_map);
+        color: #e2e2e2;
+        font-size: 10px;
+        line-height: 1.1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn
+    {
+        display: inline-flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--map-ctrl-btn-inner-gap, 4px);
+        width: var(--mobile-corner-menu-btn-width);
+        min-width: var(--mobile-corner-menu-btn-width);
+        max-width: var(--mobile-corner-menu-btn-width);
+        height: auto;
+        min-height: 44px;
+        max-height: none;
+        padding: 4px 2px;
+        box-sizing: border-box;
+        border: 1px solid rgba(74, 110, 168, 0.55);
+        border-radius: 6px;
+        background: var(--color_background_map);
+        color: #e2e2e2;
+        font-size: 10px;
+        line-height: 1.1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .main_page.is-phone .panel_mobile_bottom_bar .toolbar_btn span,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn span
+    {
+        white-space: nowrap;
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+        margin-top: 1px;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn span
+    {
+        white-space: nowrap;
+        font-size: 7px !important;
+        line-height: 1.1 !important;
+        margin-top: 1px;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn .cassie_icon,
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn .cassie_icon,
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn .cassie_icon,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn .cassie_icon
+    {
+        flex-shrink: 0;
+        width: var(--map-ctrl-btn-icon-size, 14px) !important;
+        height: var(--map-ctrl-btn-icon-size, 14px) !important;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn:not(:disabled):not(.active):hover,
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn:not(:disabled):not(.active):hover,
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn:not(:disabled):not(.active):hover,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn:not(:disabled):not(.active):hover
+    {
+        border-color: rgba(120, 158, 220, 0.75);
+        background: var(--color_background_menu);
+        color: #fff;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn.active:not(.toolbar_btn_emergency),
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn.active:not(.toolbar_btn_emergency),
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn.active:not(.toolbar_btn_emergency),
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn.active:not(.toolbar_btn_emergency),
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner.active:not(.panel_mobile_side_rail_toggle_emergency)
+    {
+        border-color: var(--color_toolbar_btn_border_active, var(--color_brand_primary_light, #4a8cff));
+        background: var(--color_toolbar_btn_bg_active, var(--color_brand_primary, #246cf9));
+        color: #fff;
+        font-weight: bold;
+        box-shadow: var(--color_toolbar_btn_shadow_active, 0 0 10px rgba(36, 108, 249, 0.55), inset 0 0 0 1px rgba(106, 160, 255, 0.4));
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn.active:not(.toolbar_btn_emergency) .cassie_icon,
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn.active:not(.toolbar_btn_emergency) .cassie_icon,
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn.active:not(.toolbar_btn_emergency) .cassie_icon,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn.active:not(.toolbar_btn_emergency) .cassie_icon
+    {
+        filter: brightness(0) invert(1);
+        opacity: 1;
+    }
+
+    .panel_mobile_side_rail
+    {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 5px 4px;
+        box-sizing: border-box;
+        border: 1px solid var(--color_system_panel_border, #135428);
+        border-left: none;
+        border-radius: 0 10px 10px 0;
+        background: var(--mobile-float-panel-bg, rgba(28, 51, 99, 0.92));
+        pointer-events: auto;
+    }
+
+    .panel_mobile_side_rail_actions
+    {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        transition: opacity 0.15s ease;
+    }
+
+    .panel_mobile_side_rail.is-collapsed
+    {
+        padding: 4px;
+        gap: 0;
+        border: none;
+        background: transparent;
+    }
+
+    .panel_mobile_side_rail.is-collapsed .panel_mobile_side_rail_actions
+    {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .panel_mobile_side_rail_actions.is-corner-menu
+    {
+        gap: 4px;
+        padding: 0;
+        max-height: min(
+            52vh,
+            calc(
+                100vh
+                - var(--app-header-height)
+                - var(--app-bottom-nav-height)
+                - var(--safe-area-top)
+                - var(--safe-area-bottom)
+                - 72px
+            )
+        );
+        max-height: min(
+            52vh,
+            calc(
+                100dvh
+                - var(--app-header-height)
+                - var(--app-bottom-nav-height)
+                - var(--safe-area-top)
+                - var(--safe-area-bottom)
+                - 72px
+            )
+        );
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .panel_mobile_side_rail_toggle_corner
+    {
+        position: relative;
+        flex: 0 0 auto;
+        align-self: center;
+        margin: 0;
+        width: var(--mobile-corner-toggle-size, 34px) !important;
+        min-width: var(--mobile-corner-toggle-size, 34px) !important;
+        max-width: var(--mobile-corner-toggle-size, 34px) !important;
+        height: var(--mobile-corner-toggle-size, 34px) !important;
+        min-height: var(--mobile-corner-toggle-size, 34px) !important;
+        max-height: var(--mobile-corner-toggle-size, 34px) !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        border-radius: 6px;
+        pointer-events: auto;
+        line-height: 0;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner
+    {
+        display: inline-flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: var(--mobile-corner-toggle-size, 34px) !important;
+        min-width: var(--mobile-corner-toggle-size, 34px) !important;
+        max-width: var(--mobile-corner-toggle-size, 34px) !important;
+        height: var(--mobile-corner-toggle-size, 34px) !important;
+        min-height: var(--mobile-corner-toggle-size, 34px) !important;
+        max-height: var(--mobile-corner-toggle-size, 34px) !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        border-radius: 6px;
+        line-height: 0;
+        box-sizing: border-box;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner:not(.panel_mobile_side_rail_toggle_emergency)
+    {
+        border: 1px solid rgba(74, 110, 168, 0.55);
+        background: var(--color_background_map);
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.toolbar_btn_emergency,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_emergency
+    {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.toolbar_btn_emergency .cassie_icon
+    {
+        filter: brightness(0) invert(1);
+        opacity: 1;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_emergency .i-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_emergency .iconpark-icon
+    {
+        color: #fff;
+        filter: none;
+        opacity: 1;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner.active:not(.panel_mobile_side_rail_toggle_emergency) .iconpark-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner.active:not(.panel_mobile_side_rail_toggle_emergency) .i-icon
+    {
+        color: #fff;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .iconpark-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .i-icon
+    {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto;
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 0 !important;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .iconpark-icon svg,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .i-icon svg
+    {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner:not(.panel_mobile_side_rail_toggle_emergency):not(.active) .i-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner:not(.panel_mobile_side_rail_toggle_emergency):not(.active) .iconpark-icon
+    {
+        color: var(--color_map_ctrl_btn_text, #e2e2e2);
+        filter: none;
+        opacity: 1;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner:not(.panel_mobile_side_rail_toggle_emergency):not(.active):hover .i-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner:not(.panel_mobile_side_rail_toggle_emergency):not(.active):hover .iconpark-icon
+    {
+        color: var(--color_map_ctrl_btn_text_hover, #ffffff);
+    }
+
+    .parameter_page.is-phone.has-corner-menu,
+    .system-page.is-phone.has-corner-menu,
+    .main_page.is-phone.has-corner-menu
+    {
+        --main-mobile-side-rail-width: 0px;
+    }
+
+    .panel_mobile_side_rail_toggle
+    {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        min-width: 32px;
+        height: 32px;
+        min-height: 32px;
+        max-height: 32px;
+        margin: 0 auto;
+        padding: 0;
+        box-sizing: border-box;
+        border: 1px solid var(--color_side_rail_toggle_border, rgba(74, 110, 168, 0.55));
+        border-radius: 50%;
+        background: var(--color_side_rail_toggle_bg, rgba(42, 74, 140, 0.55));
+        color: var(--color_side_rail_toggle_text, #e8eeff);
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .panel_mobile_side_rail.is-collapsed .panel_mobile_side_rail_toggle
+    {
+        background: var(--color_side_rail_toggle_bg, rgba(42, 74, 140, 0.55));
+        border-color: var(--color_side_rail_toggle_border, rgba(74, 110, 168, 0.55));
+    }
+
+    .panel_mobile_side_rail.is-collapsed .panel_mobile_side_rail_toggle_emergency
+    {
+        color: #fff;
+    }
+
+    .panel_mobile_side_rail.is-collapsed .panel_mobile_side_rail_toggle_emergency:active
+    {
+        color: #fff;
+    }
+
+    .panel_mobile_side_rail_toggle .iconpark-icon
+    {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .panel_mobile_side_rail_toggle .panel_mobile_side_rail_toggle_icon_expand
+    {
+        transform: scaleX(-1);
+    }
+
+    .panel_mobile_side_rail_toggle:active
+    {
+        border-color: var(--color_side_rail_toggle_border_active, var(--color_button_blue));
+        background: var(--color_side_rail_toggle_bg_active, rgba(33, 63, 123, 0.72));
+        color: var(--color_side_rail_toggle_text, #e8eeff);
+    }
+
+    [data-theme="light"] .panel_mobile_side_rail_toggle:active
+    {
+        color: var(--color_btn_text_hover, #246cf9);
+    }
+
+    .panel_mobile_side_rail .toolbar_btn
+    {
+        display: inline-flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--map-ctrl-btn-inner-gap, 4px);
+        min-width: 40px;
+        width: 40px;
+        height: auto;
+        min-height: 44px;
+        max-height: none;
+        padding: 4px 2px;
+        box-sizing: border-box;
+        border: 1px solid rgba(74, 110, 168, 0.55);
+        border-radius: 6px;
+        background: var(--color_background_map);
+        color: #e2e2e2;
+        font-size: 10px;
+        line-height: 1.1;
+        white-space: normal;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn span
+    {
+        white-space: normal;
+        font-size: 7px;
+        line-height: 1.05;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn:not(:disabled):not(.active):hover
+    {
+        border-color: rgba(120, 158, 220, 0.75);
+        background: var(--color_background_menu);
+        color: #fff;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn .cassie_icon
+    {
+        flex-shrink: 0;
+        width: var(--map-ctrl-btn-icon-size, 14px);
+        height: var(--map-ctrl-btn-icon-size, 14px);
+    }
+
+    .panel_mobile_side_rail .toolbar_btn.active:not(.toolbar_btn_emergency)
+    {
+        border-color: var(--color_toolbar_btn_border_active, var(--color_brand_primary_light, #4a8cff));
+        background: var(--color_toolbar_btn_bg_active, var(--color_brand_primary, #246cf9));
+        color: #fff;
+        font-weight: bold;
+        box-shadow: var(--color_toolbar_btn_shadow_active, 0 0 10px rgba(36, 108, 249, 0.55), inset 0 0 0 1px rgba(106, 160, 255, 0.4));
+    }
+
+    .panel_mobile_side_rail .toolbar_btn.active:not(.toolbar_btn_emergency) .cassie_icon
+    {
+        filter: brightness(0) invert(1);
+        opacity: 1;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn_emergency,
+    .panel_mobile_side_rail .toolbar_btn_emergency.active
+    {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn_emergency .cassie_icon
+    {
+        filter: brightness(0) invert(1);
+        opacity: 1;
+    }
+
+    .main_page.is-phone.is-side-rail-collapsed
+    {
+        --main-mobile-side-rail-width: 40px;
+    }
+
+    .parameter_page.is-phone .parameter_row > .parameter_col.is-mobile-hidden,
+    .system-page.is-phone .sys_mobile_panel.is-mobile-hidden
+    {
+        display: none !important;
+    }
+
+    /* 参数页：手机端当前子页铺满可用视口 */
+    .parameter_page.is-phone
+    {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        overflow: hidden;
+        gap: 0;
+    }
+
+    .parameter_page.is-phone .parameter_row
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        margin: 0 !important;
+        row-gap: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .parameter_page.is-phone .parameter_row > .parameter_col:not(.is-mobile-hidden)
+    {
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: 0;
+        height: 100%;
+    }
+
+    .parameter_page.is-phone .parameter_col:not(.is-mobile-hidden) .card-block
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .parameter_page.is-phone .parameter_col:not(.is-mobile-hidden) .param-panel
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .parameter_page.is-phone .parameter_col:not(.is-mobile-hidden) .param-panel-head
+    {
+        flex-shrink: 0;
+    }
+
+    .parameter_page.is-phone .parameter_col:not(.is-mobile-hidden) .param-panel-body,
+    .parameter_page.is-phone .parameter_col:not(.is-mobile-hidden) .plns_groups_wrap
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 系统信息：手机端每个子页铺满可用视口 */
+    .system-page.is-phone
+    {
+        --sys-mobile-panel-height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        overflow: hidden;
+        gap: 0;
+    }
+
+    .system-page.is-phone.padding_10
+    {
+        padding: 0 !important;
+    }
+
+    .system-page.is-phone .row-top-three,
+    .system-page.is-phone .row-log-row
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        margin: 0 !important;
+        row-gap: 0 !important;
+        align-items: stretch !important;
+        align-content: stretch !important;
+    }
+
+    .system-page.is-phone .row-top-three:not(:has(.sys_mobile_panel:not(.is-mobile-hidden))),
+    .system-page.is-phone .row-log-row:not(:has(.sys_mobile_panel:not(.is-mobile-hidden)))
+    {
+        display: none !important;
+        flex: 0 0 0;
+        height: 0;
+        min-height: 0;
+        overflow: hidden;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .system-page.is-phone .row-top-three :deep(.el-col),
+    .system-page.is-phone .row-log-row :deep(.el-col)
+    {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        align-self: stretch;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+    }
+
+    .system-page.is-phone .row-top-three > .el-col,
+    .system-page.is-phone .row-log-row > .el-col
+    {
+        height: 100%;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden)
+    {
+        display: flex !important;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .card-block
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 0;
+        margin: 0;
+        padding-bottom: 0;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys-panel
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys-panel .section-title-row
+    {
+        flex-shrink: 0;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys-panel .version-table-wrap
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .version-table-wrap
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto !important;
+        max-height: none !important;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .version-table-scroll
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none !important;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys_log_panel,
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .plns_log_viewer,
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .plns_log_viewer_compact
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .system-page.is-phone .sys_log_col_runtime:not(.is-mobile-hidden) .sys_log_panel
+    {
+        padding: var(--panel-side-padding, 8px) var(--panel-side-padding, 8px) 10px;
+        box-sizing: border-box;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .plns_log_table_area
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .plns_log_table_wrap
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none !important;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys_log_files_panel
+    {
+        overflow: hidden;
+    }
+
+    .system-page.is-phone .sys_mobile_panel:not(.is-mobile-hidden) .sys_log_file_list
+    {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .parameter_page.is-phone .parameter_col.param_col_ssh .param-panel_ssh
+    {
+        --param-ssh-viewport-height: calc(
+            100vh
+            - var(--app-header-height, 40px)
+            - var(--app-bottom-nav-height, 40px)
+            - var(--safe-area-top, 0px)
+            - var(--safe-area-bottom, 0px)
+        );
+        --param-ssh-viewport-height: calc(
+            100dvh
+            - var(--app-header-height, 40px)
+            - var(--app-bottom-nav-height, 40px)
+            - var(--safe-area-top, 0px)
+            - var(--safe-area-bottom, 0px)
+        );
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: var(--param-ssh-viewport-height);
+        min-height: var(--param-ssh-viewport-height);
+        max-height: var(--param-ssh-viewport-height);
+        margin-bottom: 0;
+        padding: var(--panel-side-padding, 8px) var(--panel-side-padding, 8px) 10px;
+        border-radius: 0;
+    }
+
+    .parameter_page.is-phone .ssh_panel_slot
+    {
+        touch-action: auto;
+    }
+}
+
+@media (max-width: 1279px) and (orientation: portrait), (max-height: 799px) and (orientation: portrait)
+{
+    :root
+    {
+        --panel-config-min-height: 200px;
+        --panel-auto-config-min-height: 220px;
+    }
+}
+
+@media (max-width: 1279px) and (orientation: landscape), (max-height: 799px) and (orientation: landscape)
+{
+    :root
+    {
+        --app-header-height: 40px;
+        --app-bottom-nav-height: 36px;
+        --main-mobile-action-bar-height: 48px;
+        --main-mobile-side-rail-width: 46px;
+        --panel-side-width: min(calc(100vw - 16px), 320px);
+        --panel-config-min-height: 160px;
+        --panel-auto-config-min-height: 180px;
+        --map-ctrl-btn-width: 32px;
+        --map-ctrl-btn-icon-size: 12px;
+        --map-ctrl-btn-label-size: 6px;
+        --mobile-corner-menu-btn-width: 38px;
+        --mobile-corner-toggle-size: 30px;
+        --mobile-corner-menu-frame-pad-y: 4px;
+        --mobile-corner-menu-popup-pad-x: 6px;
+        --mobile-corner-menu-frame-pad-right: 10px;
+        --mobile-corner-menu-frame-pad-left: 6px;
+        --mobile-corner-menu-popup-min-width: calc(
+            var(--mobile-corner-menu-popup-pad-x) * 2
+            + var(--mobile-corner-menu-btn-width)
+        );
+        --mobile-corner-menu-width: calc(
+            var(--mobile-corner-menu-frame-pad-left)
+            + var(--mobile-corner-toggle-size)
+            + var(--mobile-corner-menu-frame-pad-right)
+        );
+    }
+
+    .page_height
+    {
+        height: calc(100vh - var(--app-header-height));
+        height: calc(100dvh - var(--app-header-height));
+    }
+
+    .padding_10
+    {
+        padding: 6px !important;
+    }
+
+    .app_header_title
+    {
+        max-width: min(28vw, 120px);
+        font-size: 12px !important;
+    }
+
+    .app_header_logo_img,
+    .app_header_logo img
+    {
+        max-height: 22px;
+    }
+
+    .app_bottom_nav_label
+    {
+        font-size: 12px;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn,
+    .main_page.is-phone .panel_mobile_nav_bar .toolbar_btn,
+    .main_page.is-phone .panel_mobile_map_bar .toolbar_btn,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn
+    {
+        width: var(--mobile-corner-menu-btn-width);
+        min-width: var(--mobile-corner-menu-btn-width);
+        max-width: var(--mobile-corner-menu-btn-width);
+        min-height: 42px;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn span,
+    .main_page.is-phone .panel_mobile_bottom_bar .toolbar_btn span,
+    .main_page.is-phone .panel_toolbar_top .toolbar_btn span
+    {
+        font-size: var(--map-ctrl-btn-label-size, 6px) !important;
+        line-height: 1.05 !important;
+        margin-top: 1px;
+    }
+
+    .has-bottom-nav .app_bottom_nav
+    {
+        padding-left: max(
+            var(--mobile-corner-menu-width),
+            calc(var(--safe-area-left) + var(--mobile-corner-menu-width))
+        );
+    }
+
+    .panel_mobile_side_rail .toolbar_btn
+    {
+        width: 36px;
+        min-height: 36px;
+    }
+
+    .panel_mobile_side_rail .toolbar_btn span
+    {
+        font-size: 8px;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .iconpark-icon,
+    .panel_mobile_side_rail_wrap.is-corner-menu .toolbar_btn.panel_mobile_side_rail_toggle_corner .i-icon
+    {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    /* 横屏：二级菜单项较少，放宽高度并去掉滚动条 */
+    .panel_mobile_side_rail_actions.is-corner-menu
+    {
+        max-height: calc(
+            100vh
+            - var(--app-header-height)
+            - var(--app-bottom-nav-height)
+            - var(--safe-area-top)
+            - var(--safe-area-bottom)
+            - 8px
+        );
+        max-height: calc(
+            100dvh
+            - var(--app-header-height)
+            - var(--app-bottom-nav-height)
+            - var(--safe-area-top)
+            - var(--safe-area-bottom)
+            - 8px
+        );
+        overflow: visible;
+        -webkit-overflow-scrolling: auto;
+    }
+
+    .panel_mobile_corner_popup
+    {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .panel_mobile_side_rail_wrap.is-corner-menu .panel_mobile_corner_popup .toolbar_btn
+    {
+        min-height: 38px;
+        padding: 3px 2px;
+    }
+}
